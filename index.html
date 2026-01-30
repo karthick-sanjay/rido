@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel Partnering — Home</title>
+
+  <!-- Optional: Google font (still plain HTML/CSS/JS) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <div class="logo" aria-label="Travel Partnering">
+        <div class="mark" aria-hidden="true">TP</div>
+        <div>
+          <div style="font-size:14px">Travel Partnering</div>
+          <div style="font-size:12px; color:var(--muted); font-weight:600">book rides • send parcels</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main Navigation">
+        <div class="about">
+          <button class="link-btn" id="aboutBtn" aria-haspopup="true" aria-expanded="false">ABOUT ▾</button>
+          <div class="dropdown" id="aboutDropdown" role="menu" aria-label="About menu">
+            <a href="aboutus.html" role="menuitem">About Us</a>
+            <a href="#contact" role="menuitem">Contact Us</a>
+            <a href="#services" role="menuitem">Our Services</a>
+            <a href="#careers" role="menuitem">Careers</a>
+          </div>
+        </div>
+
+        <button class="btn ghost" id="loginBtn">Login</button>
+        <button class="btn primary" id="signupBtn">Sign Up</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Hero">
+      <div class="hero-inner container" style="align-items:stretch;">
+        <!-- LEFT: card -->
+        <div class="card location-card" aria-labelledby="pickupTitle">
+          <h2 id="pickupTitle">Where are you heading?</h2>
+
+          <div class="inputs" role="form" aria-label="Location selection">
+            <label class="input" for="pickup">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 11 7 11s7-5.75 7-11c0-3.87-3.13-7-7-7z" stroke="#0d6efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="9" r="2.2" fill="#0d6efd"/>
+              </svg>
+              <input id="pickup" placeholder="Pickup location (e.g., MG Road)" aria-label="Pickup location">
+            </label>
+
+            <label class="input" for="drop">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1118 0z" stroke="#0d6efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="10" r="2.2" fill="#0d6efd"/>
+              </svg>
+              <input id="drop" placeholder="Drop location (e.g., Airport)" aria-label="Drop location">
+            </label>
+          </div>
+
+          <div class="actions" role="group" aria-label="Primary actions">
+            <button class="btn primary small" id="bookRide">Book Ride</button>
+            <button class="btn small" id="sendParcel" style="background:transparent;border:1px solid rgba(13,110,253,0.12); color:var(--blue);">Send Parcel</button>
+          </div>
+
+          <div style="margin-top:12px; color:var(--muted); font-size:13px;">
+            Choose a vehicle and get instant fare estimates. Safe, reliable, and fast.
+          </div>
+        </div>
+
+        <!-- RIGHT: Art / Illustration (hidden on small screens) -->
+        <div class="hero-art" aria-hidden="true">
+          <!-- simple illustrative SVG / image -->
+          <svg width="100%" height="100%" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#e8f3ff"/>
+                <stop offset="1" stop-color="#f6fbff"/>
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#g1)"/>
+            <!-- stylized city + vehicle -->
+            <g transform="translate(40,40) scale(0.9)">
+              <rect x="20" y="200" width="760" height="280" rx="20" fill="#fff" stroke="#ebf4ff" stroke-width="2"/>
+              <g transform="translate(40,220)">
+                <!-- road -->
+                <rect x="0" y="160" width="680" height="60" rx="8" fill="#e9f3ff"/>
+                <!-- car -->
+                <g transform="translate(60,70)">
+                  <rect x="0" y="0" rx="8" width="160" height="48" fill="#0d6efd"/>
+                  <circle cx="30" cy="56" r="14" fill="#07224b"/>
+                  <circle cx="130" cy="56" r="14" fill="#07224b"/>
+                </g>
+                <!-- bike -->
+                <g transform="translate(290,70)">
+                  <circle cx="16" cy="56" r="12" fill="#07224b"/>
+                  <circle cx="64" cy="56" r="12" fill="#07224b"/>
+                  <rect x="6" y="10" width="70" height="20" rx="6" fill="#3ea0ff" />
+                </g>
+                <!-- parcel truck -->
+                <g transform="translate(420,50)">
+                  <rect x="0" y="20" width="120" height="56" rx="6" fill="#0b5ed7"/>
+                  <rect x="90" y="0" width="36" height="56" rx="4" fill="#0d6efd"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vehicles section -->
+    <section class="vehicles" id="services" aria-labelledby="vehiclesTitle">
+      <h3 class="section-title" id="vehiclesTitle">Available vehicle types</h3>
+      <div class="grid" role="list">
+        <!-- Each card -->
+        <article class="vehicle-card" role="listitem" tabindex="0">
+          <div class="vehicle-img" aria-hidden="true">
+            <!-- simple bike icon -->
+            <svg width="58" height="46" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3" fill="#0d6efd"/><circle cx="18" cy="18" r="3" fill="#0d6efd"/><path d="M6 15h3l2-4 4-1" stroke="#07224b" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="vehicle-meta">
+            <h3>Bike</h3>
+            <p>Fast & economical — perfect for solo city trips and courier deliveries.</p>
+          </div>
+        </article>
+
+        <article class="vehicle-card" role="listitem" tabindex="0">
+          <div class="vehicle-img" aria-hidden="true">
+            <!-- auto -->
+            <svg width="58" height="46" viewBox="0 0 24 24"><rect x="2" y="6" width="18" height="10" rx="2" fill="#0d6efd" /><circle cx="7" cy="17" r="1.8" fill="#07224b"/><circle cx="17" cy="17" r="1.8" fill="#07224b"/></svg>
+          </div>
+          <div class="vehicle-meta">
+            <h3>Auto</h3>
+            <p>Short hops with great availability in urban areas.</p>
+          </div>
+        </article>
+
+        <article class="vehicle-card" role="listitem" tabindex="0">
+          <div class="vehicle-img" aria-hidden="true">
+            <!-- car -->
+            <svg width="58" height="46" viewBox="0 0 24 24"><rect x="1.5" y="6" width="20" height="10" rx="3" fill="#0d6efd"/><circle cx="7" cy="17" r="1.8" fill="#07224b"/><circle cx="17" cy="17" r="1.8" fill="#07224b"/></svg>
+          </div>
+          <div class="vehicle-meta">
+            <h3>Car</h3>
+            <p>Comfortable rides for 1–4 passengers with verified drivers.</p>
+          </div>
+        </article>
+
+        <article class="vehicle-card" role="listitem" tabindex="0">
+          <div class="vehicle-img" aria-hidden="true">
+            <!-- truck -->
+            <svg width="58" height="46" viewBox="0 0 24 24"><rect x="1" y="7" width="14" height="8" rx="1.5" fill="#0d6efd"/><rect x="15" y="9" width="6" height="6" rx="1" fill="#0b5ed7"/><circle cx="6" cy="17" r="1.8" fill="#07224b"/><circle cx="18" cy="17" r="1.8" fill="#07224b"/></svg>
+          </div>
+          <div class="vehicle-meta">
+            <h3>Truck</h3>
+            <p>Large cargo capacity — ideal for big moves and heavy shipments.</p>
+          </div>
+        </article>
+
+        <article class="vehicle-card" role="listitem" tabindex="0">
+          <div class="vehicle-img" aria-hidden="true">
+            <!-- SCV -->
+            <svg width="58" height="46" viewBox="0 0 24 24"><rect x="3" y="8" width="10" height="6" rx="2" fill="#0d6efd"/><circle cx="8" cy="17" r="1.8" fill="#07224b"/></svg>
+          </div>
+          <div class="vehicle-meta">
+            <h3>SCV</h3>
+            <p>Small commercial vehicle — ideal for small business deliveries.</p>
+          </div>
+        </article>
+
+        <article class="vehicle-card" role="listitem" tabindex="0">
+          <div class="vehicle-img" aria-hidden="true">
+            <!-- LCV -->
+            <svg width="58" height="46" viewBox="0 0 24 24"><rect x="2" y="7" width="12" height="7" rx="2" fill="#0d6efd"/><circle cx="7" cy="17" r="1.8" fill="#07224b"/><circle cx="14" cy="17" r="1.8" fill="#07224b"/></svg>
+          </div>
+          <div class="vehicle-meta">
+            <h3>LCV</h3>
+            <p>Light commercial vehicle for medium-sized shipments and logistics.</p>
+          </div>
+        </article>
+
+        <article class="vehicle-card" role="listitem" tabindex="0">
+          <div class="vehicle-img" aria-hidden="true">
+            <!-- lorry -->
+            <svg width="58" height="46" viewBox="0 0 24 24"><rect x="1" y="6" width="16" height="8" rx="2" fill="#0d6efd"/><rect x="17" y="8" width="4" height="6" rx="1" fill="#0b5ed7"/><circle cx="6" cy="17" r="1.8" fill="#07224b"/><circle cx="18" cy="17" r="1.8" fill="#07224b"/></svg>
+          </div>
+          <div class="vehicle-meta">
+            <h3>Lorry</h3>
+            <p>Heavy-duty transport for large shipments and industrial needs.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <p style="max-width:260px; color:rgba(255,255,255,0.95); margin:0;">We connect riders, drivers, and businesses — enabling safe travel and reliable delivery across the city.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Book Rides</a>
+        <a href="#services">Send Parcel</a>
+        <a href="#services">Business Solutions</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#contact">Help & Support</a>
+        <a href="#contact">Partnerships</a>
+        <a href="#contact">Careers</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <div class="socials" aria-label="Social links">
+          <a href="#" aria-label="Facebook" title="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07C2 17.09 5.66 21.2 10.44 21.95v-6.98H7.9v-2.9h2.54V9.41c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.61.77-1.61 1.56v1.86h2.74l-.44 2.9h-2.3v6.98C18.34 21.2 22 17.09 22 12.07z" fill="#fff"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter" title="Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 5.92c-.64.28-1.33.47-2.06.55.74-.44 1.31-1.14 1.58-1.98-.69.4-1.44.69-2.25.85A3.46 3.46 0 0016.4 4c-1.91 0-3.46 1.58-3.46 3.53 0 .28.03.55.09.81-2.87-.14-5.42-1.6-7.12-3.78-.3.52-.46 1.12-.46 1.77 0 1.22.6 2.29 1.52 2.92-.56-.02-1.08-.18-1.54-.43v.04c0 1.7 1.18 3.12 2.74 3.45-.29.08-.6.12-.92.12-.22 0-.44-.02-.65-.06.44 1.36 1.71 2.35 3.22 2.38A6.95 6.95 0 012 19.54a9.78 9.78 0 005.29 1.55c6.35 0 9.83-5.52 9.83-10.31 0-.16 0-.32-.01-.47.67-.48 1.25-1.09 1.71-1.77-.61.27-1.27.45-1.97.53z" fill="#fff"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.6a4.4 4.4 0 100 8.8 4.4 4.4 0 000-8.8zm6.8-1.7a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z" fill="#fff"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div style="flex:1"></div>
+
+      <div style="min-width:200px; text-align:right; color:rgba(255,255,255,0.95);">
+        <div style="font-weight:700; margin-bottom:6px;">Need help?</div>
+        <div style="font-size:14px;">support@travelpartnering.example</div>
+      </div>
+    </div>
+
+    <div class="copyright">© <span id="year"></span> Travel Partnering. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Basic interactive behavior: ABOUT dropdown, buttons, closing on outside click
+    (function(){
+      const aboutBtn = document.getElementById('aboutBtn');
+      const aboutDropdown = document.getElementById('aboutDropdown');
+
+      aboutBtn.addEventListener('click', (e) => {
+        const open = aboutDropdown.classList.toggle('open');
+        aboutBtn.setAttribute('aria-expanded', String(open));
+        e.stopPropagation();
+      });
+
+      // close when clicked outside
+      document.addEventListener('click', (e) => {
+        if (aboutDropdown.classList.contains('open') && !aboutBtn.contains(e.target) && !aboutDropdown.contains(e.target)) {
+          aboutDropdown.classList.remove('open');
+          aboutBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // keyboard accessibility: Esc to close
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && aboutDropdown.classList.contains('open')) {
+          aboutDropdown.classList.remove('open');
+          aboutBtn.setAttribute('aria-expanded','false');
+        }
+      });
+
+      // Book / Parcel button behavior (demo)
+      const getVal = (id) => document.getElementById(id).value.trim();
+      document.getElementById('bookRide').addEventListener('click', () => {
+        const pickup = getVal('pickup'), drop = getVal('drop');
+        if (!pickup || !drop) {
+          alert('Please enter both pickup and drop locations.');
+          return;
+        }
+        // Demo behaviour — replace with real booking flow
+        alert('Searching rides from \"' + pickup + '\" to \"' + drop + '\" ...');
+      });
+
+      document.getElementById('sendParcel').addEventListener('click', () => {
+        const pickup = getVal('pickup'), drop = getVal('drop');
+        if (!pickup || !drop) {
+          alert('Please enter both pickup and drop locations to send a parcel.');
+          return;
+        }
+        alert('Preparing parcel pickup from \"' + pickup + '\" to \"' + drop + '\" ...');
+      });
+
+      // Header login/signup (demo)
+      document.getElementById('loginBtn').addEventListener('click', () => { alert('Open login modal (demo)'); });
+      document.getElementById('signupBtn').addEventListener('click', () => { alert('Open signup modal (demo)'); });
+
+      // set copyright year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+
+</body>
+</html>
